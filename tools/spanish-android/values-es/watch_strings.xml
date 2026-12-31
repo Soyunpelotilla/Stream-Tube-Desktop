@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="watch_more">…más</string>
+    <string name="watch_share">Compartir</string>
+    <string name="watch_download">Descargar</string>
+    <string name="watch_save">Guardar</string>
+    <string name="watch_saved">Guardado</string>
+    <string name="watch_watch_later">Ver más tarde</string>
+    <string name="watch_saved_to_watch_later">Guardado en Ver más tarde</string>
+    <string name="watch_removed_from_watch_later">Eliminado de Ver más tarde</string>
+    <string name="watch_audio_only">Solo audio</string>
+    <string name="watch_audio_only_on">Solo audio: activado</string>
+    <string name="watch_queue">Cola %1$d/%2$d</string>
+    <string name="watch_chapters">Capítulos</string>
+    <string name="watch_view_all">Ver todo</string>
+    <string name="watch_comments">Comentarios</string>
+    <string name="watch_comments_disabled">Los comentarios están desactivados.</string>
+    <string name="watch_no_comments">Aún no hay comentarios</string>
+    <string name="watch_like">Me gusta</string>
+    <string name="watch_remove_like">Quitar me gusta</string>
+    <string name="watch_dislike">No me gusta</string>
+    <string name="watch_remove_dislike">Quitar no me gusta</string>
+    <string name="watch_description">Descripción</string>
+    <string name="watch_queue_title">Cola</string>
+    <string name="watch_category">Categoría: %1$s</string>
+    <string name="watch_license">Licencia: %1$s</string>
+    <string name="watch_close">Cerrar</string>
+    <string name="watch_live_chat">Chat en directo</string>
+    <string name="watch_more_videos">Más vídeos</string>
+</resources>

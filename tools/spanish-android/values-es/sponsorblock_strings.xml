@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sb_category_sponsor">Patrocinador</string>
+    <string name="sb_category_selfpromo">Autopromoción sin pagar</string>
+    <string name="sb_category_interaction">Recordatorio de interacción</string>
+    <string name="sb_category_intro">Intermedio / animación de introducción</string>
+    <string name="sb_category_outro">Pantallas finales / créditos</string>
+    <string name="sb_category_preview">Avance / resumen</string>
+    <string name="sb_category_filler">Relleno / bromas</string>
+    <string name="sb_category_music_offtopic">Música: parte no musical</string>
+    <string name="sb_category_highlight">Momento destacado</string>
+    <string name="sb_category_sponsor_description">Promoción pagada, referencias pagadas y anuncios directos</string>
+    <string name="sb_category_selfpromo_description">Merchandising, donaciones o información sobre con quién han colaborado</string>
+    <string name="sb_category_interaction_description">Recordatorios para dar me gusta, suscribirse o seguirles en mitad del contenido</string>
+    <string name="sb_category_intro_description">Un intervalo sin contenido real: una pausa, un fotograma fijo, una animación repetida</string>
+    <string name="sb_category_outro_description">Créditos o cuando aparecen las pantallas finales de YouTube</string>
+    <string name="sb_category_preview_description">Un resumen rápido de episodios anteriores o un avance de lo que viene</string>
+    <string name="sb_category_filler_description">Escenas tangenciales añadidas solo como relleno o humor</string>
+    <string name="sb_category_music_offtopic_description">Solo para vídeos musicales: partes no cubiertas por otra categoría</string>
+    <string name="sb_category_highlight_description">La parte del vídeo que busca la mayoría</string>
+    <string name="sb_action_skip">Saltar automáticamente</string>
+    <string name="sb_action_ask">Mostrar un botón para saltar</string>
+    <string name="sb_action_show">Mostrar en la barra de progreso</string>
+    <string name="sb_action_off">Desactivar</string>
+</resources>
