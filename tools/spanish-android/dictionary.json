@@ -2281,6 +2281,12 @@
    "find": "signedIn = state.signedIn, canComment = state.canComment || draft !is Draft.New, focus = focus,",
    "replace": "signedIn = state.signedIn, canComment = state.canComment || !state.loaded || draft !is Draft.New, focus = focus,",
    "note": "no connect prompt while comments load"
+  },
+  {
+   "file": "Android/StreamTube-Android/app/src/main/java/com/streamtube/app/data/prefs/Settings.kt",
+   "find": "    val qualityMobile: Int = 480,",
+   "replace": "    val qualityMobile: Int = 0,",
+   "note": "mobile quality automatic by default"
   }
  ],
  "setting_icon_words": {
