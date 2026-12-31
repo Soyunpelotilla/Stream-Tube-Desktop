@@ -2275,6 +2275,12 @@
    "find": "                hooks.ensureMediaSession()\n                if (Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {\n                    notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)\n                }",
    "replace": "                hooks.ensureMediaSession()",
    "note": "do not ask notification permission when opening a video"
+  },
+  {
+   "file": "Android/StreamTube-Android/app/src/main/java/com/streamtube/app/ui/screens/comments/CommentsSection.kt",
+   "find": "signedIn = state.signedIn, canComment = state.canComment || draft !is Draft.New, focus = focus,",
+   "replace": "signedIn = state.signedIn, canComment = state.canComment || !state.loaded || draft !is Draft.New, focus = focus,",
+   "note": "no connect prompt while comments load"
   }
  ],
  "setting_icon_words": {
