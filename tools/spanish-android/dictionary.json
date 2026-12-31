@@ -2263,6 +2263,12 @@
    "find": "fontSize = 20.sp, fontWeight = FontWeight.Bold, letterSpacing = (-0.4).sp,",
    "replace": "fontSize = 23.sp, fontWeight = FontWeight.Bold, letterSpacing = (-0.8).sp,",
    "note": "header wordmark size like YouTube"
+  },
+  {
+   "file": "Android/StreamTube-Android/app/src/main/java/com/streamtube/app/ui/components/Scaffolds.kt",
+   "find": "        IconButton(onClick = { actions.openSearch() }) { Icon(Icons.Outlined.Search, stringResource(R.string.action_search)) }\n        IconButton(onClick = { actions.openSettings() }) { Icon(Icons.Outlined.Settings, stringResource(R.string.action_settings)) }",
+   "replace": "        IconButton(onClick = { actions.openSettings() }) { Icon(Icons.Outlined.Settings, stringResource(R.string.action_settings)) }\n        IconButton(onClick = { actions.openSearch() }) { Icon(Icons.Outlined.Search, stringResource(R.string.action_search)) }",
+   "note": "search icon rightmost in header"
   }
  ],
  "setting_icon_words": {
