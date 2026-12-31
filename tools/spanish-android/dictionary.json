@@ -2269,6 +2269,12 @@
    "find": "        IconButton(onClick = { actions.openSearch() }) { Icon(Icons.Outlined.Search, stringResource(R.string.action_search)) }\n        IconButton(onClick = { actions.openSettings() }) { Icon(Icons.Outlined.Settings, stringResource(R.string.action_settings)) }",
    "replace": "        IconButton(onClick = { actions.openSettings() }) { Icon(Icons.Outlined.Settings, stringResource(R.string.action_settings)) }\n        IconButton(onClick = { actions.openSearch() }) { Icon(Icons.Outlined.Search, stringResource(R.string.action_search)) }",
    "note": "search icon rightmost in header"
+  },
+  {
+   "file": "Android/StreamTube-Android/app/src/main/java/com/streamtube/app/ui/StreamTubeRoot.kt",
+   "find": "                hooks.ensureMediaSession()\n                if (Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {\n                    notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)\n                }",
+   "replace": "                hooks.ensureMediaSession()",
+   "note": "do not ask notification permission when opening a video"
   }
  ],
  "setting_icon_words": {
