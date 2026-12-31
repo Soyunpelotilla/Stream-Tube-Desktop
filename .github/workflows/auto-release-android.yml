@@ -196,21 +196,21 @@ jobs:
         run: |
           set -euo pipefail
           git clone --depth 1 --branch "$TAG" \
-            "https://github.com/$UPSTREAM.git" src
+            "https://github.com/$UPSTREAM.git" upstream-src
           # La etiqueta clonada debe llevar ese versionName Android.
           grep -F "versionName = \"$VERSION\"" \
-            src/Android/StreamTube-Android/app/build.gradle.kts
-          mkdir -p src/tools
-          cp -r tools/spanish-android src/tools/spanish-android
+            upstream-src/Android/StreamTube-Android/app/build.gradle.kts
+          mkdir -p upstream-src/tools
+          cp -r tools/spanish-android upstream-src/tools/spanish-android
 
-          python3 src/tools/spanish-android/apply_spanish.py --root src | tee "$RUNNER_TEMP/apply.log"
+          python3 upstream-src/tools/spanish-android/apply_spanish.py --root upstream-src | tee "$RUNNER_TEMP/apply.log"
           if grep -q '^WARN' "$RUNNER_TEMP/apply.log"; then
             echo "::error::El parche avisa de piezas que ya no encajan; revisar antes de publicar."
             exit 1
           fi
 
           # Segunda pasada: el parche es idempotente, debe dar 0 en todo.
-          python3 src/tools/spanish-android/apply_spanish.py --root src --check \
+          python3 upstream-src/tools/spanish-android/apply_spanish.py --root upstream-src --check \
             --report "$RUNNER_TEMP/remaining.txt" | tee "$RUNNER_TEMP/check.log"
           grep -q 'literal replacements: 0 in 0 Kotlin files' "$RUNNER_TEMP/check.log"
           grep -q 'code edits applied: 0; test edits applied: 0' "$RUNNER_TEMP/check.log"
@@ -222,7 +222,7 @@ jobs:
           # texto visible sin traducir: parar y no publicar a medias.
           grep -v '^#' "$RUNNER_TEMP/remaining.txt" | grep -v '^$' \
             | cut -f1 | LC_ALL=C sort -u > "$RUNNER_TEMP/remaining-literals.txt"
-          LC_ALL=C sort -u src/tools/spanish-android/known-remaining.txt \
+          LC_ALL=C sort -u upstream-src/tools/spanish-android/known-remaining.txt \
             > "$RUNNER_TEMP/known-literals.txt"
           comm -23 "$RUNNER_TEMP/remaining-literals.txt" \
             "$RUNNER_TEMP/known-literals.txt" > "$RUNNER_TEMP/new-literals.txt"
@@ -249,7 +249,7 @@ jobs:
                           found.add((element.tag, element.get("name")))
               return found
 
-          base = "src/Android/StreamTube-Android/app/src/main/res"
+          base = "upstream-src/Android/StreamTube-Android/app/src/main/res"
           missing = names(os.path.join(base, "values")) - names(os.path.join(base, "values-es"))
           if missing:
               print("::error::Strings sin traducir en values-es:", sorted(missing))
@@ -281,7 +281,7 @@ jobs:
           chmod 600 "$RUNNER_TEMP/release.jks"
 
       - name: Compilar y verificar la APK firmada
-        working-directory: src/Android/StreamTube-Android
+        working-directory: upstream-src/Android/StreamTube-Android
         env:
           ANDROID_STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
@@ -335,19 +335,19 @@ jobs:
         run: |
           set -euo pipefail
           git clone --depth 1 --branch "$TAG" \
-            "https://github.com/$UPSTREAM.git" src
+            "https://github.com/$UPSTREAM.git" upstream-src
           # La etiqueta clonada debe llevar ese versionName Android.
           grep -F "versionName = \"$VERSION\"" \
-            src/Android/StreamTube-Android/app/build.gradle.kts
-          mkdir -p src/tools
-          cp -r tools/spanish-android src/tools/spanish-android
+            upstream-src/Android/StreamTube-Android/app/build.gradle.kts
+          mkdir -p upstream-src/tools
+          cp -r tools/spanish-android upstream-src/tools/spanish-android
 
-          python3 src/tools/spanish-android/apply_spanish.py --root src | tee "$RUNNER_TEMP/apply.log"
+          python3 upstream-src/tools/spanish-android/apply_spanish.py --root upstream-src | tee "$RUNNER_TEMP/apply.log"
           if grep -q '^WARN' "$RUNNER_TEMP/apply.log"; then
             echo "::error::El parche avisa de piezas que ya no encajan; revisar antes de publicar."
             exit 1
           fi
-          python3 src/tools/spanish-android/apply_spanish.py --root src --check \
+          python3 upstream-src/tools/spanish-android/apply_spanish.py --root upstream-src --check \
             --report "$RUNNER_TEMP/remaining.txt" | tee "$RUNNER_TEMP/check.log"
           grep -q 'literal replacements: 0 in 0 Kotlin files' "$RUNNER_TEMP/check.log"
           grep -q 'code edits applied: 0; test edits applied: 0' "$RUNNER_TEMP/check.log"
@@ -355,7 +355,7 @@ jobs:
 
           grep -v '^#' "$RUNNER_TEMP/remaining.txt" | grep -v '^$' \
             | cut -f1 | LC_ALL=C sort -u > "$RUNNER_TEMP/remaining-literals.txt"
-          LC_ALL=C sort -u src/tools/spanish-android/known-remaining.txt \
+          LC_ALL=C sort -u upstream-src/tools/spanish-android/known-remaining.txt \
             > "$RUNNER_TEMP/known-literals.txt"
           comm -23 "$RUNNER_TEMP/remaining-literals.txt" \
             "$RUNNER_TEMP/known-literals.txt" > "$RUNNER_TEMP/new-literals.txt"
@@ -377,7 +377,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v5
 
       - name: Pasar las pruebas unitarias
-        working-directory: src/Android/StreamTube-Android
+        working-directory: upstream-src/Android/StreamTube-Android
         run: |
           set -euo pipefail
           chmod +x gradlew
@@ -387,7 +387,7 @@ jobs:
         if: always()
         with:
           name: android-test-reports
-          path: src/Android/StreamTube-Android/app/build/reports/tests/
+          path: upstream-src/Android/StreamTube-Android/app/build/reports/tests/
           if-no-files-found: ignore
 
   publish:
