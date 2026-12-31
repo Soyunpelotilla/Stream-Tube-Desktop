@@ -2273,7 +2273,7 @@
   {
    "file": "Android/StreamTube-Android/app/src/main/java/com/streamtube/app/ui/StreamTubeRoot.kt",
    "find": "                hooks.ensureMediaSession()\n                if (Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {\n                    notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)\n                }",
-   "replace": "                hooks.ensureMediaSession()",
+   "replace": "                hooks.ensureMediaSession() // sin pedir permiso de notificaciones",
    "note": "do not ask notification permission when opening a video"
   },
   {
