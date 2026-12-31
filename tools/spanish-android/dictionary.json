@@ -2249,7 +2249,7 @@
   {
    "file": "Android/StreamTube-Android/app/src/main/java/com/streamtube/app/ui/components/Scaffolds.kt",
    "find": "        Box(\n            Modifier.size(28.dp).clip(RoundedCornerShape(8.dp))\n                .background(Brush.linearGradient(AppIcon.of(LocalSettings.current.iconAccent).gradient.map { Color(it) })),\n            contentAlignment = Alignment.Center,\n        ) {\n            Image(painterResource(R.drawable.ic_logo_mark), null, Modifier.size(20.dp), colorFilter = ColorFilter.tint(Color.White))\n        }",
-   "replace": "        Image(painterResource(R.drawable.ic_logo_mark), null, Modifier.size(40.dp, 28.dp))",
+   "replace": "        Image(painterResource(R.drawable.ic_logo_mark), null, Modifier.size(44.dp, 32.dp))",
    "note": "in-app logo is the red YouTube mark, no gradient box or white tint"
   },
   {
