@@ -2637,6 +2637,72 @@
    "find": "assertEquals(\"Dec 31, 2025\", dayLabel",
    "replace": "assertEquals(\"31 Dec 2025\", dayLabel",
    "note": "Spanish date order d MMM yyyy"
+  },
+  {
+   "file": "Android/StreamTube-Android/app/src/test/java/com/streamtube/app/ScreensTest.kt",
+   "find": "\"Hide extra player buttons\"",
+   "replace": "\"Ocultar los botones extra del reproductor\"",
+   "note": "UI label translated to Spanish"
+  },
+  {
+   "file": "Android/StreamTube-Android/app/src/test/java/com/streamtube/app/ScreensTest.kt",
+   "find": "\"Hide controls after\"",
+   "replace": "\"Ocultar los controles tras\"",
+   "note": "UI label translated to Spanish"
+  },
+  {
+   "file": "Android/StreamTube-Android/app/src/test/java/com/streamtube/app/ScreensTest.kt",
+   "find": "\"2 seconds\"",
+   "replace": "\"2 segundos\"",
+   "note": "UI label translated to Spanish"
+  },
+  {
+   "file": "Android/StreamTube-Android/app/src/test/java/com/streamtube/app/ScreensTest.kt",
+   "find": "\"Double-tap to seek\"",
+   "replace": "\"Doble toque para saltar\"",
+   "note": "UI label translated to Spanish"
+  },
+  {
+   "file": "Android/StreamTube-Android/app/src/test/java/com/streamtube/app/ScreensTest.kt",
+   "find": "\"5 seconds\"",
+   "replace": "\"5 segundos\"",
+   "note": "UI label translated to Spanish"
+  },
+  {
+   "file": "Android/StreamTube-Android/app/src/test/java/com/streamtube/app/ScreensTest.kt",
+   "find": "hasText(\"Preferred codec\")",
+   "replace": "hasText(\"Códec preferido\")",
+   "note": "UI label translated to Spanish"
+  },
+  {
+   "file": "Android/StreamTube-Android/app/src/test/java/com/streamtube/app/ScreensTest.kt",
+   "find": "hasText(\"Default speed\")",
+   "replace": "hasText(\"Velocidad predeterminada\")",
+   "note": "UI label translated to Spanish"
+  },
+  {
+   "file": "Android/StreamTube-Android/app/src/test/java/com/streamtube/app/ScreensTest.kt",
+   "find": "hasContentDescription(\"Search filters\")",
+   "replace": "hasContentDescription(\"Filtros de búsqueda\")",
+   "note": "UI label translated to Spanish"
+  },
+  {
+   "file": "Android/StreamTube-Android/app/src/test/java/com/streamtube/app/ScreensTest.kt",
+   "find": "hasText(\"Sign in with Google\")",
+   "replace": "hasText(\"Iniciar sesión con Google\")",
+   "note": "UI label translated to Spanish"
+  },
+  {
+   "file": "Android/StreamTube-Android/app/src/test/java/com/streamtube/app/ScreensTest.kt",
+   "find": "hasText(\"This week\")",
+   "replace": "hasText(\"Esta semana\")",
+   "note": "UI label translated to Spanish"
+  },
+  {
+   "file": "Android/StreamTube-Android/app/src/test/java/com/streamtube/app/ScreensTest.kt",
+   "find": "hasText(\"Apply\")",
+   "replace": "hasText(\"Aplicar\")",
+   "note": "UI label translated to Spanish"
   }
  ]
 }
